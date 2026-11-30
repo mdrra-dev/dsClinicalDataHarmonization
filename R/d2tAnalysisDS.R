@@ -20,7 +20,12 @@
 add_cohort_columnDS <- function(df, pat_id_col = "pat_ID", prefix_regex = "^[A-Za-z]+", newobj) {
   if (!pat_id_col %in% names(df)) stop("pat_id_col", pat_id_col, "not found in data")
   pid_chr <- as.character(df[[pat_id_col]])
-  df$cohort <- regmatches(pid_chr, regexpr(prefix_regex, pid_chr))
+  #df$cohort <- regmatches(pid_chr, regexpr(prefix_regex, pid_chr))
+  df$cohort <- ifelse(
+    grepl("^[A-Za-z]+", pid_chr),
+    sub("^([A-Za-z]+).*", "\\1", pid_chr),
+    ifelse(grepl("^[0-9]+$", pid_chr), "Cohort", NA_character_)
+  )
   df$cohort[df$cohort == ""] <- NA
   base::assign(newobj, df, envir = parent.frame())
   list(newobj = newobj, cohorts_found = sort(unique(df$cohort)))

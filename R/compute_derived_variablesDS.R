@@ -23,11 +23,11 @@ compute_derived_variablesDS <- function(df, newobj) {
     computed <- c(computed, "DAS2C")
   }
   if (all(c("SJC28", "TJC28", "Pain", "Ph_global") %in% names(df))) {
-    df$CDAI50 <- df$SJC28 + df$TJC28 + df$Pain / 10 + df$Ph_global / 10
-    computed <- c(computed, "CDAI50")
+    df$CDAI <- df$SJC28 + df$TJC28 + df$Pain / 10 + df$Ph_global / 10
+    computed <- c(computed, "CDAI")
   }
-  if (all(c("CRP", "CDAI50") %in% names(df))) {
-    df$SDAI <- df$CRP + df$CDAI50
+  if (all(c("CRP", "CDAI") %in% names(df))) {
+    df$SDAI <- df$CRP + df$CDAI
     computed <- c(computed, "SDAI")
   }
 

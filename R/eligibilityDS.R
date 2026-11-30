@@ -46,7 +46,12 @@ apply_eligibility_criteriaDS <- function(df, pat_id_col = "pat_ID",
   }
 
   pid_chr <- as.character(df[[pat_id_col]])
-  cohort <- regmatches(pid_chr, regexpr(prefix_regex, pid_chr))
+  #cohort <- regmatches(pid_chr, regexpr(prefix_regex, pid_chr))
+  cohort <- ifelse(
+  grepl("^[A-Za-z]+", pid_chr),
+  sub("^([A-Za-z]+).*", "\\1", pid_chr),
+  ifelse(grepl("^[0-9]+$", pid_chr), "Cohort", NA_character_)
+)
   cohort[cohort == ""] <- NA
 
   pat_ids <- unique(df[[pat_id_col]])
